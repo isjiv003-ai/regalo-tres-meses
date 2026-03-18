@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices Tres Meses</title>
+    <style>
+        :root {
+            --color-sobre: #f2e8cf;
+            --color-papel: #ffffff;
+            --color-texto: #333;
+            --color-corazon: #bc4749;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--color-sobre);
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Tapa del sobre */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 110px solid var(--color-sobre);
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: transform 0.4s ease;
+        }
+
+        /* Lados del sobre */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            width: 0;
+            height: 0;
+            border-top: 100px solid transparent;
+            border-right: 150px solid #e7d8b1;
+            border-bottom: 100px solid #e7d8b1;
+            border-left: 150px solid #dbc89a;
+            border-radius: 5px;
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background-color: var(--color-papel);
+            padding: 20px;
+            box-sizing: border-box;
+            transition: transform 0.6s ease;
+            z-index: 1;
+            overflow-y: auto;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .letter h2 {
+            font-size: 1rem;
+            margin-top: 0;
+            color: var(--color-corazon);
+        }
+
+        /* Texto frontal del sobre */
+        .front-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            text-align: center;
+            width: 80%;
+            font-weight: bold;
+            color: #5d5d5d;
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* Animación al abrir */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-130px);
+            height: 350px;
+            z-index: 5;
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+        <div class="front-text">FELICES TRES MESES MI AMOR</div>
+        <div class="envelope">
+            <div class="letter">
+                <h2>Para Eva:</h2>
+                <p>Me siento súper afortunado de poder felicitarte un mes más. [cite: 9] Estoy deseando que llegue el momento en el que nos podamos felicitar y hablemos de años. [cite: 10]</p>
+                <p>Me gustaría agradecerte el tiempo que me dedicas y la manera que tienes de tratarme. [cite: 11] Muchas veces me quedo sin palabras y unas "gracias" se me quedan cortísimas. [cite: 12]</p>
+                <p>Sueño cada noche con conseguir unas prácticas en Madrid para poder empezar una vida allí contigo. [cite: 14] Sigues siendo aquella chica inalcanzable de la que me enamoré aquel 14 de octubre. [cite: 16, 17]</p>
+                <p><strong>¡Felices tres meses mi amor!</strong> [cite: 21]</p>
+                <p style="text-align: right;">Te quiere mucho,<br><strong>Ismael</strong> [cite: 22]</p>
+            </div>
+        </div>
+        <div class="instruction">Haz clic para abrir</div>
+    </div>
+
+</body>
+</html>
